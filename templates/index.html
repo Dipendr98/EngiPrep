@@ -854,8 +854,8 @@
             style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:13px;box-sizing:border-box">
         </div>
 
-        <div id="settings-key-row" class="settings-field" style="display:none">
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">API Key</label>
+        <div id="settings-key-row" class="settings-field">
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">API Key (Optional for free providers)</label>
           <input type="password" id="settings-api-key" placeholder="sk-... or your provider key"
             style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:13px;box-sizing:border-box">
           <p style="font-size:11px;color:var(--text-muted);margin-top:4px">🔒 Your key is stored only in your browser's
@@ -864,12 +864,9 @@
 
         <div class="settings-field">
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Model</label>
-          <select id="settings-model" onchange="onModelSelectChange()"
-            style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:13px"></select>
-          <div id="settings-custom-model" style="display:none;margin-top:8px">
-            <input type="text" id="settings-custom-model-input" placeholder="Enter model name..."
-              style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:13px;box-sizing:border-box">
-          </div>
+          <input type="text" id="settings-model" list="models-list" placeholder="Enter or select model name..."
+            style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:13px;box-sizing:border-box">
+          <datalist id="models-list"></datalist>
         </div>
       </div>
       </div>

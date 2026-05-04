@@ -103,39 +103,18 @@ function highlightActiveProvider() {
     document.getElementById('settings-base-url').value = current.base_url || '';
     document.getElementById('settings-api-key').value = current.api_key || '';
 
-    // Populate model dropdown
-    const modelSelect = document.getElementById('settings-model');
-    modelSelect.innerHTML = '';
+    // Populate model datalist
+    const modelInput = document.getElementById('settings-model');
+    modelInput.value = current.model || '';
+    
+    const modelsList = document.getElementById('models-list');
+    modelsList.innerHTML = '';
     const models = preset ? preset.models : [];
-    if (models.length > 0) {
-        models.forEach(m => {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = m;
-            if (m === current.model) opt.selected = true;
-            modelSelect.appendChild(opt);
-        });
-    }
-    // Always add custom option
-    const customOpt = document.createElement('option');
-    customOpt.value = '__custom__';
-    customOpt.textContent = '— Custom model name —';
-    modelSelect.appendChild(customOpt);
-
-    // If current model not in list, select custom
-    if (models.length === 0 || !models.includes(current.model)) {
-        modelSelect.value = '__custom__';
-        document.getElementById('settings-custom-model').style.display = 'block';
-        document.getElementById('settings-custom-model-input').value = current.model || '';
-    } else {
-        document.getElementById('settings-custom-model').style.display = 'none';
-    }
-
-    // Show/hide API key field
-    const keyRow = document.getElementById('settings-key-row');
-    if (keyRow) {
-        keyRow.style.display = (preset && !preset.requires_key) ? 'none' : 'block';
-    }
+    models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        modelsList.appendChild(opt);
+    });
 }
 
 function selectProvider(providerId) {
@@ -145,40 +124,23 @@ function selectProvider(providerId) {
     document.getElementById('settings-base-url').value = preset.base_url || '';
     document.getElementById('settings-api-key').value = '';
 
-    const modelSelect = document.getElementById('settings-model');
-    modelSelect.innerHTML = '';
+    const modelInput = document.getElementById('settings-model');
+    modelInput.value = preset.default_model || '';
+    
+    const modelsList = document.getElementById('models-list');
+    modelsList.innerHTML = '';
     (preset.models || []).forEach(m => {
         const opt = document.createElement('option');
         opt.value = m;
-        opt.textContent = m;
-        if (m === preset.default_model) opt.selected = true;
-        modelSelect.appendChild(opt);
+        modelsList.appendChild(opt);
     });
-    const customOpt = document.createElement('option');
-    customOpt.value = '__custom__';
-    customOpt.textContent = '— Custom model name —';
-    modelSelect.appendChild(customOpt);
-
-    document.getElementById('settings-custom-model').style.display = 'none';
-    document.getElementById('settings-custom-model-input').value = '';
-
-    const keyRow = document.getElementById('settings-key-row');
-    if (keyRow) keyRow.style.display = preset.requires_key ? 'block' : 'none';
 
     document.querySelectorAll('.provider-card').forEach(card => {
         card.classList.toggle('active', card.dataset.providerId === providerId);
     });
 }
 
-function onModelSelectChange() {
-    const val = document.getElementById('settings-model').value;
-    const customDiv = document.getElementById('settings-custom-model');
-    if (val === '__custom__') {
-        customDiv.style.display = 'block';
-    } else {
-        customDiv.style.display = 'none';
-    }
-}
+
 
 function saveSettings() {
     const activeCard = document.querySelector('.provider-card.active');
@@ -187,9 +149,7 @@ function saveSettings() {
 
     const baseUrl = document.getElementById('settings-base-url').value.trim();
     const apiKey = document.getElementById('settings-api-key').value.trim();
-    const modelSelect = document.getElementById('settings-model').value;
-    const customModel = document.getElementById('settings-custom-model-input').value.trim();
-    const model = modelSelect === '__custom__' ? customModel : modelSelect;
+    const model = document.getElementById('settings-model').value.trim();
 
     if (!baseUrl) {
         alert('Please enter a Base URL');
