@@ -42,7 +42,7 @@ EngiPrep is a **locally-running** coding interview preparation platform that sim
 - **Python 3.8+** ([Download](https://www.python.org/downloads/))
 - **Git** ([Download](https://git-scm.com/downloads))
 - A modern browser (Chrome, Firefox, Safari, Edge)
-- **Pollinations API key** (free tier available at [pollinations.ai](https://pollinations.ai/))
+- **Optional: API key** for your preferred AI provider (Pollinations AI is the default and does not require a key)
 
 ### Installation
 
@@ -78,15 +78,15 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-# Pollinations AI API Key (required)
-OPENAI_API_KEY=your-pollinations-api-key-here
+# Optional: API Key for your preferred provider
+# OPENAI_API_KEY=your-api-key-here
 
 # Optional: Override defaults
-# OPENAI_BASE_URL=https://gen.pollinations.ai/v1
-# CHAT_MODEL=claude-large
+# OPENAI_BASE_URL=https://text.pollinations.ai/openai
+# CHAT_MODEL=openai
 ```
 
-> **How to get an API key:** Visit [pollinations.ai](https://pollinations.ai/) to get your API key.
+> **Note:** The default provider (Pollinations AI) is free and does not require an API key to start.
 
 #### 5. Run the application
 
@@ -329,9 +329,9 @@ All configuration is in `config.py` and can be overridden via environment variab
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OPENAI_API_KEY` | — | Your Pollinations API key (required) |
-| `OPENAI_BASE_URL` | `https://gen.pollinations.ai/v1` | API base URL |
-| `CHAT_MODEL` | `claude-large` | AI model name |
+| `OPENAI_API_KEY` | `pollinations` | Your API key (optional for Pollinations) |
+| `OPENAI_BASE_URL` | `https://text.pollinations.ai/openai` | API base URL |
+| `CHAT_MODEL` | `openai` | AI model name |
 | `FLASK_PORT` | `5000` | Server port |
 
 ---
